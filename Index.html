@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini CRM</title>
+    <style>
+        body { font-family: Arial; text-align: center; }
+        input, select, button { margin: 5px; padding: 8px; }
+        table { margin: auto; border-collapse: collapse; }
+        td, th { border: 1px solid black; padding: 10px; }
+    </style>
+</head>
+<body>
+
+<h1>Client Lead Management System</h1>
+
+<input type="text" id="name" placeholder="Client Name">
+<input type="email" id="email" placeholder="Email">
+
+<select id="status">
+    <option>New</option>
+    <option>Contacted</option>
+    <option>Converted</option>
+</select>
+
+<br>
+<button onclick="addLead()">Add Lead</button>
+
+<h2>Leads</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+</table>
+
+<script>
+function addLead() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let status = document.getElementById("status").value;
+
+    let row = document.createElement("tr");
+
+    row.innerHTML = `
+        <td>${name}</td>
+        <td>${email}</td>
+        <td>${status}</td>
+        <td><button onclick="deleteRow(this)">Delete</button></td>
+    `;
+
+    document.getElementById("tableBody").appendChild(row);
+}
+
+function deleteRow(btn) {
+    btn.parentElement.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
